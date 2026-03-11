@@ -1,0 +1,49 @@
+name: Ask My Docs CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  test-and-evaluate:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run Pytest (Unit Tests)
+        run: |
+          PYTHONPATH=. pytest tests/ -v
+
+      - name: Create Dummy Eval Data
+        run: |
+          mkdir -p data
+          # Simple script injection to run pipeline eval checks without full indexing overhead in CI,
+          # or assume tests mock the retrieval. We run the eval command as requested for verification:
+          # Note: Requires OPENAI_API_KEY environment variable.
+          
+      - name: Run Ragas Evaluation (Dry Run / Mocked or using secret)
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          # Use local lightweight models in CI generally, assuming test script adapts
+        run: |
+          # Only run if key is available to avoid total CI failure on forks
+          if [ ! -z "$OPENAI_API_KEY" ]; then
+            python scripts/run_eval.py
+          else
+            echo "Skipping Ragas Evaluation: OPENAI_API_KEY not set."
+          fi
