@@ -1,5 +1,5 @@
 from typing import List, Dict, Any
-from src.vectorstore.qdrant_client import QdrantManager
+from src.vectorstore.qdrant_manager import QdrantManager
 from src.ingestion.embeddings import EmbeddingService
 from src.config import settings
 

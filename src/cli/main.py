@@ -48,6 +48,12 @@ def evaluate(args):
     print("Running Ragas Evaluation Pipeline...")
     run_evaluation_pipeline()
 
+def ui(args):
+    import subprocess
+    ui_path = os.path.abspath(os.path.join(os.path.dirname(__file__), '../ui/app.py'))
+    print(f"Launching Streamlit UI from {ui_path}...")
+    subprocess.run([sys.executable, "-m", "streamlit", "run", ui_path])
+
 def main():
     parser = argparse.ArgumentParser(description="Ask My Docs - Production RAG CLI")
     subparsers = parser.add_subparsers(dest="command", help="Available subcommands")
@@ -69,6 +75,10 @@ def main():
     # Evaluate command
     parser_evaluate = subparsers.add_parser("evaluate", help="Run the Evaluation pipeline")
     parser_evaluate.set_defaults(func=evaluate)
+
+    # UI command
+    parser_ui = subparsers.add_parser("ui", help="Launch the Streamlit Web Interface")
+    parser_ui.set_defaults(func=ui)
 
     args = parser.parse_args()
 

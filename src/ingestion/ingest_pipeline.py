@@ -5,7 +5,7 @@ from typing import List, Dict, Any
 from src.ingestion.loader import DocumentLoader
 from src.ingestion.chunker import SemanticChunker
 from src.ingestion.embeddings import EmbeddingService
-from src.vectorstore.qdrant_client import QdrantManager
+from src.vectorstore.qdrant_manager import QdrantManager
 from src.retrieval.bm25_retriever import BM25
 from src.config import settings
 from src.utils.logger import setup_logger

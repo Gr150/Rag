@@ -73,12 +73,13 @@ class QdrantManager:
 
     def search(self, query_vector: List[float], limit: int = 20) -> List[Dict[str, Any]]:
         """Vector similarity search."""
-        hits = self.client.search(
+        response = self.client.query_points(
             collection_name=self.collection_name,
-            query_vector=query_vector,
+            query=query_vector,
             limit=limit,
             with_payload=True
         )
+        hits = response.points
         
         results = []
         for hit in hits:
